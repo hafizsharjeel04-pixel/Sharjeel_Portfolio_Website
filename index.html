@@ -644,34 +644,8 @@
                     <h2>Projects</h2>
                     <p>Selected work, experiments, and things I’ve built.</p>
                 </div>
-                <button class="btn btn-secondary" id="toggle-project-form" type="button" aria-expanded="false" aria-controls="project-form">+ Add Project</button>
             </div>
             <div class="projects-grid" id="project-list" aria-live="polite"></div>
-            <form class="project-form" id="project-form" hidden>
-                <h3 style="margin-bottom: 1rem;">Add a project</h3>
-                <div class="form-group">
-                    <label for="project-name">Project name</label>
-                    <input class="form-control" id="project-name" name="name" required maxlength="80" placeholder="e.g. Personal Portfolio">
-                </div>
-                <div class="form-group">
-                    <label for="project-description">Description</label>
-                    <textarea class="form-control" id="project-description" name="description" required maxlength="400" placeholder="What does it do? What did you build it with?"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="project-link">Project link (optional)</label>
-                    <input class="form-control" id="project-link" name="link" type="url" placeholder="https://example.com">
-                </div>
-                <div class="form-group">
-                    <label for="project-github">Code repository link (optional)</label>
-                    <input class="form-control" id="project-github" name="github" type="url" placeholder="https://github.com/username/project">
-                </div>
-                <div class="form-group">
-                    <label for="project-tech">Technologies (optional, comma separated)</label>
-                    <input class="form-control" id="project-tech" name="tech" maxlength="120" placeholder="HTML, CSS, JavaScript">
-                </div>
-                <button class="btn btn-primary" type="submit">Save Project</button>
-                <p class="project-storage-note">Projects are saved in this browser on this device. To show them to every website visitor, add them to the site and publish the updated files.</p>
-            </form>
         </section>
 
         <!-- Resume Section -->
@@ -856,8 +830,6 @@
     (() => {
         const storageKey = 'sharjeel-portfolio-projects';
         const projectList = document.getElementById('project-list');
-        const projectForm = document.getElementById('project-form');
-        const toggleButton = document.getElementById('toggle-project-form');
         const resumeProjects = [
             {
                 name: 'Zee2 Enterprise Website',
@@ -928,7 +900,7 @@
             projectList.replaceChildren();
             if (!projects.length) {
                 const empty = document.createElement('p');
-                empty.textContent = 'No projects added yet. Use “Add Project” to showcase your work.';
+                empty.textContent = 'No projects to display yet.';
                 projectList.append(empty);
                 return;
             }
@@ -980,50 +952,6 @@
                 projectList.append(card);
             });
         };
-
-        toggleButton.addEventListener('click', () => {
-            const isOpening = projectForm.hidden;
-            projectForm.hidden = !isOpening;
-            toggleButton.setAttribute('aria-expanded', String(isOpening));
-            toggleButton.textContent = isOpening ? 'Cancel' : '+ Add Project';
-            if (isOpening) document.getElementById('project-name').focus();
-        });
-
-        projectForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            const values = new FormData(projectForm);
-            const rawLink = String(values.get('link') || '').trim();
-            let safeLink = '';
-            if (rawLink) {
-                try {
-                    const parsed = new URL(rawLink);
-                    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') safeLink = parsed.href;
-                } catch { /* Ignore an invalid optional link. */ }
-            }
-            const rawGithub = String(values.get('github') || '').trim();
-            let safeGithub = '';
-            if (rawGithub) {
-                try {
-                    const parsed = new URL(rawGithub);
-                    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') safeGithub = parsed.href;
-                } catch { /* Ignore an invalid optional repository link. */ }
-            }
-            const project = {
-                name: String(values.get('name')).trim(),
-                description: String(values.get('description')).trim(),
-                link: safeLink,
-                github: safeGithub,
-                tech: String(values.get('tech') || '').split(',').map((item) => item.trim()).filter(Boolean)
-            };
-            const projects = readProjects();
-            projects.unshift(project);
-            localStorage.setItem(storageKey, JSON.stringify(projects));
-            projectForm.reset();
-            projectForm.hidden = true;
-            toggleButton.setAttribute('aria-expanded', 'false');
-            toggleButton.textContent = '+ Add Project';
-            renderProjects();
-        });
 
         renderProjects();
     })();
