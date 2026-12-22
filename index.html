@@ -3,25 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6f2">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     
     <!-- SEO Meta Tags for Search Engine Optimization -->
-    <title>Sharjeel.com | Sharjeel - Web Developer &amp; Tech Teacher</title>
-    <meta name="description" content="Official portfolio website of Sharjeel. BSCS student at GU Tech, Web Developer, Tech Teacher, Public Speaker, and MUN achiever based in Karachi, Pakistan.">
+    <title>Sharjeel | Web Developer &amp; Tech Teacher in Karachi</title>
+    <meta name="description" content="Meet Sharjeel, a BSCS student, web developer, tech teacher and public speaker in Karachi, Pakistan. Explore his skills, projects, academic background and MUN achievements.">
     <meta name="author" content="Sharjeel">
     <link rel="canonical" href="https://www.sharjeel.com">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="sharjeel.com">
-    <meta property="og:title" content="Sharjeel.com | Sharjeel - Web Developer &amp; Tech Teacher">
-    <meta property="og:description" content="Official portfolio of Sharjeel, a web developer, tech teacher, public speaker, and MUN achiever in Karachi, Pakistan.">
+    <meta property="og:title" content="Sharjeel | Web Developer &amp; Tech Teacher in Karachi">
+    <meta property="og:description" content="Meet Sharjeel, a BSCS student, web developer, tech teacher and public speaker in Karachi, Pakistan. Explore his skills, projects, academic background and MUN achievements.">
     <meta property="og:url" content="https://www.sharjeel.com/">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="en_PK">
+    <meta property="og:image" content="https://www.sharjeel.com/profile-photo.jpg">
+    <meta property="og:image:alt" content="Sharjeel, web developer and tech teacher">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sharjeel | Web Developer &amp; Tech Teacher in Karachi">
+    <meta name="twitter:description" content="Explore Sharjeel's web development work, skills, teaching, academic background and MUN achievements.">
+    <meta name="twitter:image" content="https://www.sharjeel.com/profile-photo.jpg">
+    <link rel="preload" as="image" href="profile-photo.jpg" fetchpriority="high">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "sharjeel.com",
       "url": "https://www.sharjeel.com/",
-      "author": { "@type": "Person", "name": "Sharjeel" }
+      "inLanguage": "en-PK",
+      "author": {
+        "@type": "Person",
+        "name": "Sharjeel",
+        "url": "https://www.sharjeel.com/",
+        "image": "https://www.sharjeel.com/profile-photo.jpg",
+        "jobTitle": ["Web Developer", "Tech Teacher", "Public Speaker"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" }
+      }
     }
     </script>
 
@@ -47,6 +64,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 1rem;
         }
 
         body {
@@ -56,6 +74,7 @@
             line-height: 1.6;
             padding: 2rem 1rem;
             animation: fadeInPage 0.8s ease-out;
+            overflow-x: hidden;
         }
 
         @keyframes fadeInPage {
@@ -66,6 +85,7 @@
         .container {
             max-width: 900px;
             margin: 0 auto;
+            width: 100%;
         }
 
         /* Header / Navbar */
@@ -355,6 +375,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .project-title a {
@@ -476,6 +498,8 @@
                 padding: 1rem;
             }
             header {
+                position: relative;
+                top: auto;
                 flex-direction: column;
                 align-items: center;
                 gap: 1rem;
@@ -494,6 +518,7 @@
                 padding: 2rem 1.25rem;
                 gap: 1.25rem;
             }
+            .hero-content { width: 100%; }
             .cta-group {
                 justify-content: center;
             }
@@ -513,6 +538,7 @@
                 flex-wrap: wrap;
                 gap: 0.4rem;
             }
+            .project-title a { overflow-wrap: anywhere; }
             footer {
                 padding: 1.25rem;
             }
@@ -557,6 +583,31 @@
             .projects-grid,
             .photo-gallery {
                 grid-template-columns: 1fr;
+            }
+            h1 { font-size: clamp(2rem, 10vw, 2.5rem); overflow-wrap: anywhere; }
+            .hero-subtitle { overflow-wrap: anywhere; }
+            .card h2 { font-size: clamp(1.45rem, 7vw, 1.7rem); overflow-wrap: anywhere; }
+            .project-title { display: block; }
+            .project-title a { display: inline-block; margin-top: 0.35rem; }
+            .card { min-width: 0; }
+            footer { overflow-wrap: anywhere; }
+        }
+
+        @media (max-width: 360px) {
+            body { padding: 0.5rem; }
+            header { padding-inline: 0.5rem; }
+            nav { column-gap: 0.55rem; }
+            nav a { font-size: 0.78rem; }
+            .card { padding: 1rem; }
+            .hero { padding-inline: 0.85rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
             }
         }
 
@@ -774,19 +825,19 @@
             <h2>Certificates & Awards Gallery</h2>
             <p>A selection of my certificates, MUN achievements, and awards.</p>
             <div class="photo-gallery">
-                <figure><img src="mun-participation-certificate.jpeg" alt="MUN participation certificate"><figcaption>MUN Participation</figcaption></figure>
-                <figure><img src="program-certificate.jpeg" alt="Certificate"><figcaption>Additional Certificate</figcaption></figure>
-                <figure><img src="outstanding-diplomat-certificate.jpeg" alt="Outstanding Diplomat certificate"><figcaption>Outstanding Diplomat</figcaption></figure>
-                <figure><img src="mun-certificate.jpeg" alt="Model United Nations certificate"><figcaption>MUN Certificate</figcaption></figure>
-                <figure><img src="digital-graphics-certificate.jpeg" alt="Digital Graphics course certificate"><figcaption>Digital Graphics</figcaption></figure>
-                <figure><img src="cit-certificate.jpeg" alt="Certificate in Information Technology"><figcaption>Certificate in IT</figcaption></figure>
-                <figure><img src="training-certificate.jpeg" alt="Training certificate"><figcaption>Training Certificate</figcaption></figure>
-                <figure><img src="photoshop-merit-certificate.jpeg" alt="Photoshop certificate of merit"><figcaption>Photoshop Merit</figcaption></figure>
-                <figure><img src="certificate-of-appreciation.jpeg" alt="Certificate of appreciation"><figcaption>Certificate of Appreciation</figcaption></figure>
-                <figure><img src="academic-certificate.jpeg" alt="Academic certificate"><figcaption>Academic Certificate</figcaption></figure>
-                <figure><img src="degree-certificate.jpeg" alt="Program completion certificate"><figcaption>Program Certificate</figcaption></figure>
-                <figure><img src="fdmun-best-delegate-award.jpeg" alt="FDMUN Best Delegate award"><figcaption>FDMUN Best Delegate Award</figcaption></figure>
-                <figure><img src="titan-mun-award.jpeg" alt="Titan MUN award"><figcaption>Titan MUN Award</figcaption></figure>
+                <figure><img src="mun-participation-certificate.jpeg" alt="MUN participation certificate" loading="lazy"><figcaption>MUN Participation</figcaption></figure>
+                <figure><img src="program-certificate.jpeg" alt="Certificate" loading="lazy"><figcaption>Additional Certificate</figcaption></figure>
+                <figure><img src="outstanding-diplomat-certificate.jpeg" alt="Outstanding Diplomat certificate" loading="lazy"><figcaption>Outstanding Diplomat</figcaption></figure>
+                <figure><img src="mun-certificate.jpeg" alt="Model United Nations certificate" loading="lazy"><figcaption>MUN Certificate</figcaption></figure>
+                <figure><img src="digital-graphics-certificate.jpeg" alt="Digital Graphics course certificate" loading="lazy"><figcaption>Digital Graphics</figcaption></figure>
+                <figure><img src="cit-certificate.jpeg" alt="Certificate in Information Technology" loading="lazy"><figcaption>Certificate in IT</figcaption></figure>
+                <figure><img src="training-certificate.jpeg" alt="Training certificate" loading="lazy"><figcaption>Training Certificate</figcaption></figure>
+                <figure><img src="photoshop-merit-certificate.jpeg" alt="Photoshop certificate of merit" loading="lazy"><figcaption>Photoshop Merit</figcaption></figure>
+                <figure><img src="certificate-of-appreciation.jpeg" alt="Certificate of appreciation" loading="lazy"><figcaption>Certificate of Appreciation</figcaption></figure>
+                <figure><img src="academic-certificate.jpeg" alt="Academic certificate" loading="lazy"><figcaption>Academic Certificate</figcaption></figure>
+                <figure><img src="degree-certificate.jpeg" alt="Program completion certificate" loading="lazy"><figcaption>Program Certificate</figcaption></figure>
+                <figure><img src="fdmun-best-delegate-award.jpeg" alt="FDMUN Best Delegate award" loading="lazy"><figcaption>FDMUN Best Delegate Award</figcaption></figure>
+                <figure><img src="titan-mun-award.jpeg" alt="Titan MUN award" loading="lazy"><figcaption>Titan MUN Award</figcaption></figure>
             </div>
         </div>
         <div class="card" id="contact" style="margin-bottom: 2rem;">
